@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 370" width="980" height="370" role="img" aria-label="Stale Evidence vs Hash-Bound Proof Comparison">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
+    </marker>
+    <marker id="arrMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="370" rx="14" fill="url(#bg2)" stroke="#30363d" stroke-width="1.5" />
+
+  <text x="30" y="36" fill="#f0f6fc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Why "All Tests Passed Earlier" Breaks: Stale Runs vs. Hash-Bound Proof</text>
+  <text x="30" y="56" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Any file edit after verification invalidates the receipt tree digest and blocks unverified claims before merge.</text>
+
+  <!-- Lane 1: Without claimcheck -->
+  <rect x="28" y="80" width="924" height="122" rx="10" fill="#161b22" stroke="#4c0519" stroke-width="1.4" />
+  <rect x="28" y="80" width="924" height="28" rx="10" fill="#2c0b16" />
+  <rect x="28" y="98" width="924" height="10" fill="#2c0b16" />
+  <text x="44" y="99" fill="#fda4af" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">WITHOUT claimcheck  —  UNVERIFIED PR SLIPS INTO REVIEW</text>
+
+  <rect x="44" y="122" width="196" height="64" rx="8" fill="#0d1117" stroke="#30363d" />
+  <text x="58" y="146" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">T1: Run Tests</text>
+  <text x="58" y="166" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">npm test passes (13/13)</text>
+
+  <line x1="240" y1="154" x2="264" y2="154" stroke="#fb7185" stroke-width="2" marker-end="url(#arrRed)" />
+
+  <rect x="268" y="122" width="218" height="64" rx="8" fill="#0d1117" stroke="#fb7185" />
+  <text x="282" y="146" fill="#fb7185" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">T2: Quick Post-Test Edit</text>
+  <text x="282" y="166" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Edits src/auth.ts + adds it.skip()</text>
+
+  <line x1="486" y1="154" x2="510" y2="154" stroke="#fb7185" stroke-width="2" marker-end="url(#arrRed)" />
+
+  <rect x="514" y="122" width="210" height="64" rx="8" fill="#0d1117" stroke="#30363d" />
+  <text x="528" y="146" fill="#fbbf24" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">T3: Confident Summary</text>
+  <text x="528" y="166" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">"All tests pass; ghostFn() added"</text>
+
+  <line x1="724" y1="154" x2="748" y2="154" stroke="#fb7185" stroke-width="2" marker-end="url(#arrRed)" />
+
+  <rect x="752" y="122" width="184" height="64" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.3" />
+  <text x="844" y="148" text-anchor="middle" fill="#fda4af" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">BROKEN MERGE</text>
+  <text x="844" y="168" text-anchor="middle" fill="#fecdd3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Stale run + skipped check</text>
+
+  <!-- Lane 2: With claimcheck -->
+  <rect x="28" y="222" width="924" height="126" rx="10" fill="#161b22" stroke="#065f46" stroke-width="1.4" />
+  <rect x="28" y="222" width="924" height="28" rx="10" fill="#052e23" />
+  <rect x="28" y="240" width="924" height="10" fill="#052e23" />
+  <text x="44" y="241" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">WITH claimcheck  —  CRYPTOGRAPHIC RECEIPT + AST + DIFF ENFORCEMENT</text>
+
+  <rect x="44" y="264" width="196" height="66" rx="8" fill="#0d1117" stroke="#34d399" />
+  <text x="58" y="287" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">T1: claimcheck run</text>
+  <text x="58" y="306" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Seals tree SHA-256 + counts</text>
+  <text x="58" y="321" fill="#8b949e" font-family="ui-monospace, Consolas, monospace" font-size="10">tree: 8e637dc7...</text>
+
+  <line x1="240" y1="297" x2="264" y2="297" stroke="#34d399" stroke-width="2" marker-end="url(#arrMint)" />
+
+  <rect x="268" y="264" width="218" height="66" rx="8" fill="#0d1117" stroke="#f59e0b" />
+  <text x="282" y="287" fill="#fbbf24" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">T2: Post-Test Edit Caught</text>
+  <text x="282" y="306" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Live SHA-256 != receipt hash</text>
+  <text x="282" y="321" fill="#fb7185" font-family="ui-monospace, Consolas, monospace" font-size="10">RECEIPT_STALE + TEST_SKIP_ADDED</text>
+
+  <line x1="486" y1="297" x2="510" y2="297" stroke="#34d399" stroke-width="2" marker-end="url(#arrMint)" />
+
+  <rect x="514" y="264" width="210" height="66" rx="8" fill="#0d1117" stroke="#38bdf8" />
+  <text x="528" y="287" fill="#38bdf8" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">T3: Re-Run After Fix</text>
+  <text x="528" y="306" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Fixes skip &amp; ghost symbol,</text>
+  <text x="528" y="321" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">re-seals fresh receipt</text>
+
+  <line x1="724" y1="297" x2="748" y2="297" stroke="#34d399" stroke-width="2" marker-end="url(#arrMint)" />
+
+  <rect x="752" y="264" width="184" height="66" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.4" />
+  <text x="844" y="290" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">PASS (100/100)</text>
+  <text x="844" y="311" text-anchor="middle" fill="#a7f3d0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Every claim proven on HEAD</text>
+</svg>
